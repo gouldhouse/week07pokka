@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Week07 ミニドリル 問題3｜過去復習</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="min-h-screen bg-gray-100">
+
+  <!--
+    ゴール: goal.png と同じ見た目「復習ダッシュボード」
+    - header: 見出し + ダミーリンク（＝ Week01 相当のヒーロー/ナビ）
+    - main: Flex で2カラム
+      - 左: 合計・人数入力 → 1人あたり（Math.ceil）
+      - 右: 在庫上限5の ± カウンター
+    - 下: チェックリスト（ul/li）
+  -->
+
+  <!-- TODO: header -->
+<header class="flex justify-between items-center p-4 h-15 bg-gray-200">
+  <div class="font-bold text-2xl text-center">ダッシュボード</div>
+  <div class="text-blue-800 bg-blue-400 font-semibold rounded-xl text-center py-1 px-1">pokka-07</div>
+</header>
+<div class="flex flex-col justify-center items-center gap-6">
+    <input id="text" type="text" class="border border-slate-400 rounded-2xl w-96 mt-10">
+    <button id="btn" class="rounded-2xl text-white text-center font-bold bg-blue-600 py-5 px-48 text-3xl">タスクを追加</button>
+    <ul id="task" class="bg-white rounded-2xl">
+
+    </ul>
+</div>
+<script>
+    document.querySelector("#btn").addEventListener("click", () => {
+    const text1 = document.querySelector("#text").value;
+    const task1 = document.querySelector("#task");
+    if (text1 === "") {
+    return;
+    };
+    const item = document.createElement("li");
+    item.className = "flex justify-between bg-gray-50 rounded px-3 py-2 w-96";
+    const text2 = document.createElement("p");
+    text2.className = "font-bold";
+    text2.textContent = text1;
+    const btn = document.createElement("btn");
+        btn.className = "text-sm text-gray-500 hover:text-red-500";
+        btn.textContent = "  完了";
+        btn.addEventListener("click", () => {
+        text2.classList.toggle("line-through");
+        text2.classList.toggle("text-gray-400");
+        });
+        task1.appendChild(item);
+        item.appendChild(text2);
+        item.appendChild(btn);
+
+        document.querySelector("#text").value = "";
+    });
+</script>
+</body>
+</html>
